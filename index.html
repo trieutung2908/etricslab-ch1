@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EtricsLab — Học Kinh tế lượng từ con số 0 (Chapter 1)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Cpath d='M16 44L27 28L37 35L48 18' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Ccircle cx='16' cy='44' r='3.5' fill='%23fbbf24'/%3E%3Ccircle cx='27' cy='28' r='3.5' fill='%23fbbf24'/%3E%3Ccircle cx='37' cy='35' r='3.5' fill='%23fbbf24'/%3E%3Ccircle cx='48' cy='18' r='3.5' fill='%2334d399'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Mobile backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng chính">
+      <div class="sidebar-header">
+        <a href="#dashboard" class="brand" data-nav="dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+              <path d="M5 20L11 12L17 16L23 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="5" cy="20" r="2.2" fill="#fbbf24"/>
+              <circle cx="11" cy="12" r="2.2" fill="#fbbf24"/>
+              <circle cx="17" cy="16" r="2.2" fill="#fbbf24"/>
+              <circle cx="23" cy="7" r="2.4" fill="#34d399"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>EtricsLab</strong>
+            <small>Kinh tế lượng · Ch. 1</small>
+          </span>
+        </a>
+        <button id="sidebar-close" class="icon-btn mobile-only" type="button" aria-label="Đóng menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="sidebar-chapter-pill">
+        <span class="pill-dot"></span>
+        <div>
+          <div class="pill-title">Chương 1: Introduction</div>
+          <div class="pill-sub" id="sidebar-progress-text">0/12 module hoàn thành</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-group-label">Tổng quan</div>
+        <a href="#dashboard" class="nav-item" data-nav="dashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Dashboard</span>
+        </a>
+        <a href="#path" class="nav-item" data-nav="path">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Lộ trình học</span>
+          <span class="nav-badge" id="nav-badge-modules">12</span>
+        </a>
+
+        <div class="nav-group-label">Học tập chủ động</div>
+        <a href="#tutor" class="nav-item" data-nav="tutor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 10h.01M12 10h.01M15 10h.01"/></svg>
+          <span>AI Gia sư</span>
+        </a>
+        <a href="#practice" class="nav-item" data-nav="practice">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>Luyện tập</span>
+        </a>
+        <a href="#flashcards" class="nav-item" data-nav="flashcards">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+          <span>Flashcards (SRS)</span>
+          <span class="nav-badge accent" id="nav-badge-due">0</span>
+        </a>
+
+        <div class="nav-group-label">Đánh giá</div>
+        <a href="#exam" class="nav-item" data-nav="exam">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Thi thử</span>
+        </a>
+        <a href="#progress" class="nav-item" data-nav="progress">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <span>Tiến độ &amp; Lỗ hổng</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="source-note">
+          Nguồn chính: <strong>Etrics_Chap1.pptx</strong> (Bui Duong Hai · NEU · 29 slides). Phần mở rộng luôn gắn nhãn <span class="mini-supp-tag">Bổ trợ</span>.
+        </div>
+        <div class="sidebar-actions">
+          <button id="theme-toggle" class="btn btn-ghost btn-sm btn-full" type="button" aria-label="Chuyển đổi giao diện sáng/tối">
+            <span id="theme-icon" aria-hidden="true">🌙</span>
+            <span id="theme-label">Chế độ tối</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="sidebar-open" class="icon-btn mobile-only" type="button" aria-label="Mở menu">
+            <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div id="topbar-breadcrumb" class="breadcrumb">Dashboard</div>
+        </div>
+        <div class="topbar-right">
+          <div class="search-wrap">
+            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" stroke-width="2" fill="none" class="search-icon"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="global-search" type="search" placeholder="Tìm bài học, thuật ngữ, công thức..." autocomplete="off" aria-label="Tìm kiếm nội dung" />
+            <div id="search-results" class="search-results hidden" role="listbox"></div>
+          </div>
+          <a href="#tutor" class="btn btn-primary btn-sm hide-xs" data-nav="tutor">Hỏi AI Gia sư</a>
+        </div>
+      </header>
+
+      <main id="main-content" class="main-content" tabindex="-1">
+        <div class="loading-state">Đang tải chương trình học Kinh tế lượng...</div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Ordered classic scripts (work on BOTH file:// and http://localhost without CORS issues) -->
+  <script src="assets/math.js"></script>
+  <script src="data/curriculum.js"></script>
+  <script src="data/modules-part1.js"></script>
+  <script src="data/modules-part2.js"></script>
+  <script src="data/modules-part3.js"></script>
+  <script src="data/questions.js"></script>
+  <script src="data/flashcards.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/math-widgets.js"></script>
+  <script src="js/tutor-engine.js"></script>
+  <script src="js/views-core.js"></script>
+  <script src="js/views-practice.js"></script>
+  <script src="js/views-tools.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
